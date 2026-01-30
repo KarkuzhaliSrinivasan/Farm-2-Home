@@ -1,0 +1,158 @@
+#fokk{
+    height: 50px;
+    width: 100%;
+    background-color: MediumSeaGreen;
+
+}
+
+#hoi{
+    /* background-color: MediumSeaGreen; */
+    color: rgb(0, 0, 0);
+    height: 50px;
+    font-size: 30px;
+    margin-top: 30px;
+}
+
+
+a{
+    text-decoration: none;
+    text-align: center;
+    font-size: 30px;
+}
+
+#coin{
+    height: 50px;
+    text-shadow: 3px 3px 3px rgb(253, 250, 250);
+    background-color: rgb(252, 127, 154);
+}
+ul{
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-content: center;
+    
+}
+li{
+
+    list-style-type: none;
+  margin: 5px;
+  padding: 5px;
+  font-size: 30px;
+}
+a{
+    text-decoration: none;
+    color: rgb(5, 5, 5);
+
+    
+}
+
+body{
+background-color:  rgb(213, 209, 219);
+}
+p{
+    font-size: 30px;
+    text-indent: 200px;
+    width: 1000px;
+    height: 250px;
+}
+
+table,tr,td{
+border: 2px solid  rgb(213, 209, 219);
+border-collapse: collapse;
+padding: 10px;
+}
+
+ .phval{
+    font-size: 20px;
+    text-align: center;
+}
+
+ .phval:hover{
+background-color:rgb(217, 132, 200);
+color: white;
+ }
+ .pic:hover{
+background-color: rgb(217, 132, 200);
+ }
+ .val:hover{
+    background-color: rgb(217, 132, 200);
+ }
+ 
+ .pic{
+    opacity: 0.6;
+    padding: 10px;
+ }
+ .pic:hover{
+    opacity: 1;
+ }
+
+ .val:hover{
+   color: white;
+   font-size: 20px;
+   text-align: center;
+ }
+ select{
+    height: 30px;
+    width: 150px;
+
+ }
+
+ select:hover{
+        background-color: rgb(143, 198, 179);
+
+ }
+ option:hover{
+            background-color: rgb(143, 198, 179);
+            cursor: pointer;
+
+ }
+
+
+ 
+ #hoi{
+    animation-name: corn;
+    animation-duration: 4s;
+    animation-timing-function: ease-in ;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-fill-mode: forwards;
+}
+
+@keyframes corn {
+    
+  0% {
+    transform: translateX(0px); 
+  }
+  10% {
+    transform: translateX(100px);
+  }
+  20% {
+    transform: translateX(400px);
+  }
+    40% {
+    transform: translateX(600px);
+  }
+    60% {
+    transform: translateX(800px); 
+  }
+    80% {
+    transform: translateX(1000px);
+  }
+    100% {
+    transform: translateX(1100px);
+  }
+   
+}
+
+.hello:hover{
+ background-color:  rgb(217, 132, 200);
+ font-size: 20px;
+ color: white;
+
+}
+select{
+    margin-left: 50px;
+    height: 30px;
+    width: 70px;
+}

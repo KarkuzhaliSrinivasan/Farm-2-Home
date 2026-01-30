@@ -1,0 +1,15 @@
+<style>
+  .hidden {
+    display: none;
+  }
+</style>
+
+<div id="box">Toggle</div>
+<div id="container" class="hidden">I can toggle with class!</div>
+
+<script>
+  document.getElementById("box").onclick = function() {
+    document.getElementById("container").classList.toggle("hidden");
+  };
+</script>
+

@@ -1,0 +1,35 @@
+<center>
+<a > <button style="background-color: blue; font-size: 20px;color: white; width: 200px; height: 50px;" onclick="mod()"> Place Order</button></a>
+
+</center>
+
+<script>
+
+    function mod(params) {
+        alert("Successfully Placed Order")
+        var n1=prompt("Do You Want To Continue Shopping","Yes")  
+        window.location="place order.html"
+
+    }
+    
+
+
+
+    function local() {
+        var nam=document.getElementById("nam")
+        var mobile=document.getElementById("mb")
+        var address=document.getElementById("ad")
+        var gmail=document.getElementById("gm")
+name=["A-Z,a-z"]
+mobile=["1-10"]
+address=["a-z,A-Z,1-100"]
+gmail=["A-Z,a-z,1-10,@gmail.com"]
+
+if(name){
+    alert("enter your name")
+}else{
+    alert("please Enter Correct Format")
+}
+        
+    }
+</script>

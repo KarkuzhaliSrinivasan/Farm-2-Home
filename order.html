@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order</title>
+  <link rel="icon" href="farmer.jpeg" />
+  <link rel="stylesheet" href="order.css" />
+</head>
+<body>
+
+  <fieldset>
+    <legend>Application</legend>
+    <center>
+      <form style="background-color: rgb(233, 213, 193)">
+        <br />
+        <label>First Name</label>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <input type="text" id="i1" required />
+        <br /><br /><br />
+
+        <label>Mobile Number</label>
+        &nbsp;&nbsp;&nbsp;&nbsp;
+        <input type="number" id="i2" required />
+        <br /><br /><br />
+
+        <label>Gmail</label>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <input type="text" id="i3" required />
+        <br /><br /><br />
+      </form>
+    </center>
+  </fieldset>
+
+  <br /><br />
+
+  <center>
+    <button onclick="runBoth()" 
+      style="background-color: blue; font-size: 20px; color: white; width: 200px; height: 50px;">
+      Place Order
+    </button>
+  </center>
+
+  <script>
+    function runBoth() {
+      if (validate()) {
+        mod();
+      }
+    }
+
+    function validate() {
+      var n1 = document.getElementById("i1").value.trim();
+      var n2 = document.getElementById("i2").value.trim();
+      var n3 = document.getElementById("i3").value.trim();
+
+      let alpha = /^[A-Za-z\s]+$/;
+      let number = /^[0-9]{10}$/;
+      let email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (n1 === "") {
+        alert("Enter the name");
+        return false;
+      } else if (!alpha.test(n1)) {
+        alert("Use only alphabets in name");
+        return false;
+      }
+
+      if (n2 === "") {
+        alert("Enter the mobile number");
+        return false;
+      } else if (!number.test(n2)) {
+        alert("Enter a valid 10-digit mobile number");
+        return false;
+      }
+
+      if (n3 === "") {
+        alert("Enter the email");
+        return false;
+      } else if (!email.test(n3)) {
+        alert("Enter a valid email");
+        return false;
+      }
+
+      alert("Validation successful");
+      return true;
+    }
+
+ function mod() {
+  var choice = confirm("Do You Want To Continue Shopping?");
+
+  if (choice) {
+    window.location = "place order.html";
+  } else {
+    alert("You chose to stay on this page.");
+  }
+}
+
+    
+  </script>
+
+</body>
+</html>

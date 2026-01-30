@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation</title>
+  <style>
+    .error {
+      color: red;
+      font-size: 0.9em;
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>User Registration Form</h2>
+  <form id="myForm">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br>
+    <span class="error" id="nameError"></span><br>
+
+    <label>Email:</label><br>
+    <input type="text" id="email"><br>
+    <span class="error" id="emailError"></span><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password"><br>
+    <span class="error" id="passwordError"></span><br>
+
+    <label>Confirm Password:</label><br>
+    <input type="password" id="confirmPassword"><br>
+    <span class="error" id="confirmPasswordError"></span><br>
+
+    <label>Phone Number:</label><br>
+    <input type="text" id="phone"><br>
+    <span class="error" id="phoneError"></span><br>
+
+    <label>Age:</label><br>
+    <input type="number" id="age"><br>
+    <span class="error" id="ageError"></span><br><br>
+
+    <input type="submit" value="Register">
+  </form>
+
+  <p id="successMessage" class="success"></p>
+
+  <script>
+    document.getElementById("myForm").addEventListener("submit", function (e) {
+      e.preventDefault(); // Prevent form from submitting
+
+      // Clear previous error messages
+      document.querySelectorAll(".error").forEach(el => el.textContent = "");
+      document.getElementById("successMessage").textContent = "";
+
+      // Get form values
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const phone = document.getElementById("phone").value.trim();
+      const age = parseInt(document.getElementById("age").value);
+
+      let valid = true;
+
+      // Name validation
+      if (name === "") {
+        document.getElementById("nameError").textContent = "Name is required.";
+        valid = false;
+      }
+
+      // Email validation
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/i;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent = "Invalid email address.";
+        valid = false;
+      }
+
+      // Password validation
+      if (password.length < 6) {
+        document.getElementById("passwordError").textContent = "Password must be at least 6 characters.";
+        valid = false;
+      }
+
+      // Confirm Password validation
+      if (password !== confirmPassword) {
+        document.getElementById("confirmPasswordError").textContent = "Passwords do not match.";
+        valid = false;
+      }
+
+      // Phone validation (10 digits only)
+      const phonePattern = /^[0-9]{10}$/;
+      if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError").textContent = "Phone must be 10 digits.";
+        valid = false;
+      }
+
+      // Age validation (must be 18+)
+      if (isNaN(age) || age < 18) {
+        document.getElementById("ageError").textContent = "You must be at least 18 years old.";
+        valid = false;
+      }
+
+      // Final check
+      if (valid) {
+        document.getElementById("successMessage").textContent = "Form submitted successfully!";
+        // You can now send the data to a server if needed
+        // Example: send to server via AJAX or fetch()
+      }
+    });
+  </script>
+
+</body>
+</html>
